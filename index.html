@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="km">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ដូមេនត្រូវបានផ្លាស់ប្តូរ</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Khmer Font -->
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+Khmer:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <style>
+    body {
+      font-family: 'Noto Sans Khmer', sans-serif;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-100 min-h-screen flex items-center justify-center overflow-hidden p-6">
+
+  <!-- Background -->
+  <div class="bg-white max-w-2xl w-full rounded-3xl shadow-2xl p-10 text-center">
+
+    <div class="w-24 h-24 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-6">
+      <svg xmlns="http://www.w3.org/2000/svg"
+           class="w-12 h-12 text-blue-600"
+           fill="none"
+           viewBox="0 0 24 24"
+           stroke="currentColor">
+        <path stroke-linecap="round"
+              stroke-linejoin="round"
+              stroke-width="2"
+              d="M13 16h-1v-4h-1m1-4h.01M12 18a6 6 0 100-12 6 6 0 000 12z"/>
+      </svg>
+    </div>
+
+    <!-- Khmer Main -->
+    <h1 class="text-4xl font-bold text-gray-800 mb-4">
+      ដូមេនគេហទំព័រត្រូវបានផ្លាស់ប្តូរ
+    </h1>
+
+    <p class="text-gray-600 text-xl leading-relaxed mb-4">
+      សូមប្រើដូមេនថ្មីសម្រាប់ការចូលប្រើគេហទំព័ររបស់យើង។
+    </p>
+
+    <!-- English Small -->
+    <p class="text-gray-400 text-sm">
+      Our website domain has been updated.
+    </p>
+
+  </div>
+
+  <!-- Popup -->
+  <div class="fixed inset-0 bg-black/70 flex items-center justify-center z-50">
+
+    <div class="bg-white rounded-3xl shadow-2xl max-w-xl w-full p-8 text-center">
+
+      <!-- Icon -->
+      <div class="w-24 h-24 bg-yellow-100 rounded-full flex items-center justify-center mx-auto mb-6">
+        <svg xmlns="http://www.w3.org/2000/svg"
+             class="w-12 h-12 text-yellow-600"
+             fill="none"
+             viewBox="0 0 24 24"
+             stroke="currentColor">
+          <path stroke-linecap="round"
+                stroke-linejoin="round"
+                stroke-width="2"
+                d="M12 9v2m0 4h.01m-.938 4h1.876c1.054 0 1.918-.816 1.995-1.85l.7-9A2 2 0 0014.64 6H9.36a2 2 0 00-1.994 2.15l.7 9A2 2 0 009.062 19z"/>
+        </svg>
+      </div>
+
+      <!-- Khmer -->
+      <h2 class="text-4xl font-bold text-gray-800 leading-relaxed mb-5">
+        ដូមេនរបស់យើងបានផ្លាស់ប្តូរហើយ
+      </h2>
+
+      <p class="text-gray-700 text-xl leading-relaxed mb-8">
+        ឥឡូវនេះគេហទំព័ររបស់យើងបានផ្លាស់ប្តូរទៅកាន់ដូមេនថ្មី។<br><br>
+
+        សូមប្រើដូមេនថ្មីខាងក្រោមសម្រាប់ការចូលប្រើសេវាកម្មរបស់យើង។
+      </p>
+
+      <!-- New Domain -->
+      <div class="bg-blue-50 border border-blue-200 rounded-2xl p-6 mb-8">
+
+        <p class="text-gray-500 text-sm mb-3">
+          ដូមេនថ្មី / New Domain
+        </p>
+
+        <p class="text-3xl font-bold text-blue-600 break-all">
+          similartoolz.net
+        </p>
+
+      </div>
+
+      <!-- English Small -->
+      <p class="text-gray-400 text-sm mb-6">
+        We have moved to a new domain. You will be redirected automatically.
+      </p>
+
+      <!-- Countdown -->
+      <div class="text-6xl font-bold text-blue-600 mb-6" id="countdown">
+        8
+      </div>
+
+      <!-- Button -->
+      <button onclick="redirectNow()"
+        class="bg-blue-600 hover:bg-blue-700 transition text-white font-semibold px-8 py-4 rounded-2xl w-full text-xl">
+        បន្តទៅគេហទំព័រថ្មី
+      </button>
+
+    </div>
+  </div>
+
+  <script>
+    // CHANGE THIS TO YOUR NEW DOMAIN
+    const NEW_DOMAIN = "https://similartoolz.net";
+
+    let seconds = 8;
+    const countdown = document.getElementById("countdown");
+
+    const timer = setInterval(() => {
+      seconds--;
+      countdown.innerText = seconds;
+
+      if (seconds <= 0) {
+        clearInterval(timer);
+        redirectNow();
+      }
+    }, 1000);
+
+    function redirectNow() {
+      window.location.href = NEW_DOMAIN;
+    }
+  </script>
+
+</body>
+</html>
